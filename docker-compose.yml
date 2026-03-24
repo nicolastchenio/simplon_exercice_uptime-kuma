@@ -1,0 +1,27 @@
+services:
+  app:
+    build: .
+    container_name: fastapi_app
+    ports:
+      - 8000:8000
+    networks:
+      - monitor_network
+    restart: unless-stopped
+
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    container_name: uptime_kuma
+    ports:
+      - "3001:3001"
+    volumes:
+      - uptime-kuma-data:/app/data
+    networks:
+      - monitor_network
+    restart: unless-stopped    
+
+networks:
+  monitor_network:
+    driver: bridge
+
+volumes:
+  uptime-kuma-data:
